@@ -1,36 +1,36 @@
 @import "tailwindcss";
 
 /*
- * Metric house style (brand/README.md, brand/tokens.json). Always dark: the night track as
+ * Metric house style (brand/README.md, brand/tokens.json). Light: the day track as
  * ground, chalk for text, tartan for what is yours and volt for the moment that counts.
  * This file is the one place the tokens live; components only use the names below.
  */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
   /* colour */
-  --bg: #0c0e11;
-  --surface: #15181d;
-  --raised: #1e2228;
-  --line: #2a2f37;
-  --line-strong: #3a404a;
-  --text: #f4f1ea;
-  --text-secondary: #a9afb8;
-  --text-muted: #8a919c;
-  --accent: #f2542d;
-  --accent-hover: #ff6a3d;
-  --on-accent: #0c0e11;
+  --bg: #f2f3f5;
+  --surface: #ffffff;
+  --raised: #f6f7f9;
+  --line: #e3e6eb;
+  --line-strong: #c9ced6;
+  --text: #1a1d22;
+  --text-secondary: #4b525d;
+  --text-muted: #6b727e;
+  --accent: #fc4c02;
+  --accent-hover: #e04300;
+  --on-accent: #ffffff;
   --volt: #d4ff3a;
   --danger: #ff5c7a;
   --warning: #ffc247;
   --success: #5be08a;
   /* earlier weeks in charts: neutral context, 3:1 against the card */
-  --context: #646c77;
-  --grid: #23272e;
+  --context: #9aa1ac;
+  --grid: #e9ebef;
 
   /* one tint per sport family; thin marks only, always next to the icon and the name */
   --sport-lopen: #f2542d;
-  --sport-fietsen: #d4ff3a;
+  --sport-fietsen: #5f9e00;
   --sport-water: #68d0f6;
   --sport-kracht: #d16cde;
   --sport-veld: #399e78;
