@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   title: { default: "Metric – elke week een ronde", template: "%s · Metric" },
   description: "Houd je sportactiviteiten bij met iPhone en Apple Watch en deel je voortgang met vrienden.",
   openGraph: { siteName: "Metric", locale: "nl_NL" },
+  appleWebApp: { capable: true, title: "Metric", statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = { themeColor: "#0c0e11", colorScheme: "dark" };
