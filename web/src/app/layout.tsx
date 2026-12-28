@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "Metric", statusBarStyle: "black-translucent" },
 };
 
-export const viewport: Viewport = { themeColor: "#0c0e11", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#ffd60a", colorScheme: "dark" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
