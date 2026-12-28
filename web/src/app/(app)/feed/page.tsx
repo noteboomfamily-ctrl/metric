@@ -3,21 +3,20 @@ import Link from "next/link";
 import { FeedList } from "@/components/feed-list";
 import { PlusIcon } from "@/components/icons";
 import { LeaderboardList, leaderboardValue } from "@/components/leaderboard";
-import { Empty, PageTitle, Panel } from "@/components/ui";
-import { WeekGoal } from "@/components/week-goal";
+import { PageTitle, Panel } from "@/components/ui";
+import { WeekHero } from "@/components/week-hero";
 import { listFeed } from "@/server/activities";
 import { getTimeZone, requireUser } from "@/server/session";
-import { getLeaderboard, getStats, getWeekDays } from "@/server/stats";
+import { getLeaderboard, getStats } from "@/server/stats";
 
 export const metadata: Metadata = { title: "Feed" };
 
 export default async function FeedPage() {
   const user = await requireUser();
   const timeZone = await getTimeZone();
-  const [feed, stats, days, board] = await Promise.all([
+  const [feed, stats, board] = await Promise.all([
     listFeed(user.id, { limit: 20, withRoutePreview: true }),
     getStats(user, 1, timeZone),
-    getWeekDays(user.id, timeZone),
     getLeaderboard(user, "duration", timeZone),
   ]);
 
@@ -39,37 +38,46 @@ export default async function FeedPage() {
           </Link>
         }
       />
+      <div className="mb-4">
+        <WeekHero
+          durationSeconds={stats.thisWeek.durationSeconds}
+          distanceMeters={stats.thisWeek.distanceMeters}
+          count={stats.thisWeek.count}
+          goalMinutes={stats.thisWeek.goalMinutes}
+        />
+      </div>
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div>
           {feed.activities.length === 0 ? (
-            <Panel title="Nog niets opgenomen">
-              <Empty>
-                Workouts van je iPhone en Apple Watch verschijnen hier vanzelf zodra de app ze heeft gesynchroniseerd.{" "}
+            <Panel title="Welkom bij Metric">
+              <ol className="flex flex-col gap-3 text-[15px] leading-6">
+                <li>
+                  <span className="font-medium">1. Voeg een activiteit toe.</span>{" "}
+                  <span className="text-muted">Dat kan met de knop hierboven, of automatisch vanaf je iPhone of Apple Watch.</span>
+                </li>
+                <li>
+                  <span className="font-medium">2. Bepaal wie hem ziet.</span>{" "}
+                  <span className="text-muted">Per activiteit kies je privé, vrienden of openbaar. Privé ziet alleen jij.</span>
+                </li>
+                <li>
+                  <span className="font-medium">3. Nodig vrienden uit.</span>{" "}
+                  <span className="text-muted">Zij zien alleen wat je met vrienden deelt, en jij ziet wat zij met jou delen.</span>
+                </li>
+              </ol>
+              <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
                 <Link href="/activities/new" className="link">
-                  Voeg zelf een activiteit toe
-                </Link>{" "}
-                of{" "}
-                <Link href="/friends" className="link">
-                  nodig vrienden uit
+                  Voeg je eerste activiteit toe
                 </Link>
-                .
-              </Empty>
+                <Link href="/friends" className="link">
+                  Nodig vrienden uit
+                </Link>
+              </p>
             </Panel>
           ) : (
             <FeedList initial={feed.activities} initialCursor={feed.nextCursor} timeZone={timeZone} viewerId={user.id} />
           )}
         </div>
         <aside className="stagger flex flex-col gap-4 max-lg:order-first">
-          <Panel
-            title="Deze week"
-            aside={
-              <Link href="/dashboard" className="link">
-                Voortgang
-              </Link>
-            }
-          >
-            <WeekGoal seconds={stats.thisWeek.durationSeconds} goalMinutes={stats.thisWeek.goalMinutes} days={days} />
-          </Panel>
           <Panel
             title="Startopstelling"
             className="max-lg:hidden"

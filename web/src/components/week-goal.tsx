@@ -18,6 +18,9 @@ export function goalSentence(minutes: number, goal: number, days: Day[]): string
     return minutes === goal ? "Weekdoel precies gehaald." : `Weekdoel gehaald, ${minutes - goal} min erboven.`;
   }
   const left = `Nog ${goal - minutes} min tot je weekdoel`;
+  if (minutes === 0) {
+    return `Deze week is nog leeg. ${daysLeft === 0 ? "Vandaag is je kans om te starten." : `Je hebt nog ${daysLeft === 6 ? "de hele week" : daysLeft === 1 ? "1 dag" : `${daysLeft} dagen`} om je weekdoel van ${goal} min te halen.`}`;
+  }
   if (daysLeft === 0) return `${left}, vandaag is de laatste dag.`;
   return `${left}, ${daysLeft === 1 ? "nog 1 dag" : `nog ${daysLeft} dagen`} na vandaag.`;
 }

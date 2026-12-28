@@ -97,7 +97,13 @@ export default async function DashboardPage() {
         <div className="flex flex-col gap-4">
           <Panel title="Per sport" aside={<span>laatste {WEEKS} weken</span>} className="flex flex-1 flex-col [&>div:last-child]:flex [&>div:last-child]:flex-1 [&>div:last-child]:flex-col">
             {stats.byType.length === 0 ? (
-              <Empty>Nog niets opgenomen in de laatste {WEEKS} weken. Start je eerste ronde.</Empty>
+              <Empty>
+                Nog niets opgenomen in de laatste {WEEKS} weken.{" "}
+                <Link href="/activities/new" className="link">
+                  Start je eerste ronde
+                </Link>
+                .
+              </Empty>
             ) : (
               <>
                 <SportList sports={stats.byType} />

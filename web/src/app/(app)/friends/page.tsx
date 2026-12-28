@@ -99,7 +99,12 @@ export default async function FriendsPage({ searchParams }: PageProps<"/friends"
 
           <Panel title="Je vrienden" aside={<span className="num text-[14px]">{friends.length}</span>}>
             {friends.length === 0 ? (
-              <Empty>Je hebt nog geen vrienden toegevoegd. Zoek iemand op gebruikersnaam of deel je profiel-link.</Empty>
+              <Empty>
+                <span className="block">Je hebt nog geen vrienden. Zo doe je dat in drie stappen:</span>
+                <span className="mt-2 block">1. Kopieer je profiel-link hierboven.</span>
+                <span className="block">2. Stuur die naar je vriend.</span>
+                <span className="block">3. Zoek die persoon hieronder op gebruikersnaam en stuur een verzoek. Zodra het wordt geaccepteerd, zien jullie elkaars vrienden-activiteiten.</span>
+              </Empty>
             ) : (
               <ul>
                 {friends.map((friend) => (
